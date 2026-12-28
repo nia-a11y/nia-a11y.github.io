@@ -5,10 +5,39 @@ import Footer from "@astrojs/starlight/components/Footer.astro";
 <Footer {...Astro.props} />
 
 <div class="customFoots">
-	<p>
-		<a href="https://nia.or.kr">
-			한국지능정보사회진흥원
-		</a>
-		<span>© National Information Society Agency. All Rights Reserved.</span>
-	</p>
+  <div class="nia-signature">
+    <a href="https://nia.or.kr">
+      <img src="/nia-logo.webp" width="1062" height="177" alt="NIA 한국지능정보사회진흥원 홈페이지" />
+    </a>
+    <span lang="en">© National Information Society Agency. All Rights Reserved.</span>
+  </div>
 </div>
+
+<style>
+  .customFoots .nia-signature {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .nia-signature a {
+    display: block;
+    width: 17rem;
+    max-width: 100%;
+    background: white;
+    border-radius: 5px;
+  }
+  .nia-signature img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: inherit;
+  }
+  .nia-signature a:focus-visible {
+    outline: 3px solid var(--sl-color-white);
+    outline-offset: 4px;
+  }
+</style>

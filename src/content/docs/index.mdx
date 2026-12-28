@@ -31,7 +31,15 @@ hero:
     word-break: keep-all;
   }
 
-  .hero .tagline {
+  .hero .stack .copy {
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero .copy .tagline {
+    width: 100%;
+    margin-inline: auto;
     max-width: none;
     font-size: 1.15rem;
     text-align: center;
@@ -93,7 +101,9 @@ hero:
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    align-self: flex-start;
+    align-self: flex-end;
+    max-width: 100%;
+    text-align: center;
     min-height: 48px;
     box-sizing: border-box;
     padding: 0.75rem 1.4rem;
@@ -221,7 +231,15 @@ hero:
       padding: 2rem 0 1.5rem !important;
     }
 
-    .hero .tagline {
+    .hero .stack .copy {
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero .copy .tagline {
+    width: 100%;
+    margin-inline: auto;
       font-size: 1rem;
     }
 
@@ -230,13 +248,11 @@ hero:
     }
 
     .nia-card .nia-button {
-      width: 100%;
+      width: fit-content;
     }
   }
 
   .nia-related ul { align-items: center; }
-  .nia-related .nia-brand { display: inline-block; max-width: 100%; vertical-align: middle; border-radius: 6px; background: #fff; }
-  .nia-related .nia-brand img { display: block; width: 17rem; max-width: 100%; height: auto; margin: 0; }
 `}</style>
 
 <div class="nia-archive">
@@ -283,11 +299,8 @@ hero:
     <h2>관련 사이트</h2>
     <ul>
       <li>
-        <a class="nia-brand" href="https://www.nia.or.kr/"><img src="/nia-logo.webp" width="1062" height="177" alt="NIA 한국지능정보사회진흥원 홈페이지" /></a>
-      </li>
-      <li>
         <a href="https://www.kioskui.or.kr/">
-          무인정보단말기 접근성 지원 사이트
+          무인정보단말기 UI 플랫폼
         </a>
       </li>
     </ul>
