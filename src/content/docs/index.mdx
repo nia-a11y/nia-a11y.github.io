@@ -1,35 +1,44 @@
 ---
-title: 웹 접근성을 고려한 콘텐츠 제작기법 2.2
-description: Get started building your docs site with Starlight.
+title: NIA 디지털 접근성 아카이브
+description: 한국지능정보사회진흥원 디지털 접근성 기술자료 및 AI 접근성 스킬
 template: splash
 layout: ../../layouts/Homepage.astro
 hero:
-  tagline: 한국형 웹 콘텐츠 접근성 지침 2.2(KWCAG 2.2) 기반으로
-  image:
-    file: ../../assets/cover.png
-  actions:
-    - text: 온라인판 바로가기
-      link: /kwcag22tech/
-      icon: right-arrow
-    - text: PDF 다운로드
-      link: https://www.kioskui.or.kr/index.do?menu_id=00001200&menu_link=/icms/bbs/selectBoardArticle.do&bbsId=BBS_00297&bbsTyCode=BBST03&bbsAttrbCode=BBSA03&nttId=11543&pageIndex=1&searchBgnDe=&searchEndDe=&searchCnd=0&searchWrd=&postPerPage=10
-
-      
-      icon: down-arrow
-    - text: AI 접근성 스킬
-      link: https://github.com/nia-a11y/ai-skills
-      icon: right-arrow
+  tagline: 누구나 편리하게 이용할 수 있는 디지털 환경을 위해 한국지능정보사회진흥원이 디지털 접근성 기술자료를 제공합니다.
 ---
+
 import { Card, CardGrid } from '@astrojs/starlight/components';
 
-## 안내
+## 주요 기술자료
 
 <CardGrid>
-	<Card title="공지사항" icon="star">
-		- 제작기법 온라인판 오픈 
-	</Card>
-  <Card title="웹 접근성을 고려한 콘텐츠 제작기법 2.2 개정판" icon="add-document">
-    - [온라인판 바로가기](/kwcag22tech/)
-    - [문서 수정 이력](kwcag22tech/update)
-	</Card>
+  <Card title="웹 접근성 제작기법" icon="open-book">
+    한국형 웹 콘텐츠 접근성 지침 2.2(KWCAG 2.2)를 기반으로 웹 접근성 구현 방법과 적용 사례를 제공합니다.
+
+    - 웹 접근성 제작기법 온라인판
+    - 제작기법 PDF 다운로드
+    - 문서 수정 이력
+
+    **[웹 접근성 제작기법 바로가기 →](/techniques/)**
+  </Card>
+
+  <Card title="AI 접근성 스킬" icon="seti:html">
+    AI 코딩 도구를 활용한 웹 서비스 개발 과정에서 접근성 구현 및 검증을 지원하기 위한 AI 스킬을 개발·보급합니다.
+
+    - 웹 접근성 개발 스킬(준비 중)
+    - 웹 접근성 검증 스킬(준비 중)
+    - 스킬 이용 안내 및 개선 의견 접수
+
+    **[AI 접근성 스킬 바로가기 →](https://github.com/nia-a11y/ai-skills)**
+  </Card>
 </CardGrid>
+
+## 공지사항
+
+- AI 접근성 개발·검증 스킬 공개 저장소 개설
+- 웹 접근성을 고려한 콘텐츠 제작기법 2.2 온라인판 오픈
+
+## 관련 사이트
+
+- [한국지능정보사회진흥원](https://www.nia.or.kr/)
+- [무인정보단말기 접근성 지원 사이트](https://www.kioskui.or.kr/)
