@@ -166,7 +166,48 @@ hero:
   .nia-related li {
     margin: 0;
   }
+  /* 카드 내부 여백 최적화 */
+  .nia-card p:empty {
+    display: none;
+  }
 
+  .nia-card > p {
+    margin: 1rem 0 1.5rem !important;
+    line-height: 1.8;
+  }
+
+  /* 버튼 내부 불필요한 여백 제거 */
+  .nia-card .nia-button p {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.5;
+    flex-grow: 0;
+  }
+
+  .nia-card .nia-button {
+    min-height: 48px;
+    padding: 0.75rem 1.4rem;
+    line-height: 1.5;
+  }
+
+  /* 카드 높이 및 간격 조정 */
+  .nia-grid .nia-card {
+    padding: 2rem;
+  }
+
+  .nia-card .nia-label {
+    margin-bottom: 0.7rem;
+  }
+
+  /* 상단 여백 축소 */
+  .hero {
+    padding: 2.5rem 1rem 2rem !important;
+  }
+
+  /* 공지사항 간격 조정 */
+  .nia-archive .nia-notice {
+    margin-top: 2rem;
+  }
   @media (max-width: 760px) {
     .nia-grid {
       grid-template-columns: 1fr;
