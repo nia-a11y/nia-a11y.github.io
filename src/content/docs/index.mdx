@@ -1,44 +1,253 @@
 ---
 title: NIA 디지털 접근성 아카이브
-description: 한국지능정보사회진흥원 디지털 접근성 기술자료 및 AI 접근성 스킬
+description: 디지털 접근성 구현과 검증을 위한 기술자료를 제공합니다.
 template: splash
 layout: ../../layouts/Homepage.astro
 hero:
   tagline: 디지털 접근성 구현과 검증을 위한 기술자료를 제공합니다.
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+<style>{`
+  .hero {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 3.5rem 1rem 2.5rem !important;
+  }
 
-## 주요 기술자료
+  .hero .stack {
+    width: 100%;
+    max-width: 100%;
+    align-items: center;
+  }
 
-<CardGrid>
-  <Card title="웹 접근성 제작기법" icon="open-book">
-    한국형 웹 콘텐츠 접근성 지침 2.2(KWCAG 2.2)를 기반으로 웹 접근성 구현 방법과 적용 사례를 제공합니다.
+  .hero h1 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem) !important;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.4;
+    text-align: center;
+    word-break: keep-all;
+  }
 
-    - 웹 접근성 제작기법 온라인판
-    - 제작기법 PDF 다운로드
-    - 문서 수정 이력
+  .hero .tagline {
+    max-width: none;
+    font-size: 1.15rem;
+    text-align: center;
+    word-break: keep-all;
+    line-height: 1.8;
+  }
 
-    **[웹 접근성 제작기법 바로가기 →](/techniques/)**
-  </Card>
+  .nia-archive {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1rem 3rem;
+    box-sizing: border-box;
+  }
 
-  <Card title="AI 접근성 스킬" icon="seti:html">
-    AI 코딩 도구를 활용한 웹 서비스 개발 과정에서 접근성 구현 및 검증을 지원하기 위한 AI 스킬을 개발·보급합니다.
+  .nia-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
 
-    - 웹 접근성 개발 스킬(준비 중)
-    - 웹 접근성 검증 스킬(준비 중)
-    - 스킬 이용 안내 및 개선 의견 접수
+  .nia-grid .nia-card {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 2.25rem;
+    background: var(--sl-color-bg);
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+  }
 
-    **[AI 접근성 스킬 바로가기 →](https://github.com/nia-a11y/ai-skills)**
-  </Card>
-</CardGrid>
+  .nia-card .nia-label {
+    display: block;
+    margin: 0 0 1rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--sl-color-text-accent);
+  }
 
-## 공지사항
+  .nia-card h2 {
+    margin: 0 !important;
+    font-size: 1.55rem;
+    font-weight: 750;
+    line-height: 1.5;
+    letter-spacing: -0.025em;
+    word-break: keep-all;
+  }
 
-- AI 접근성 개발·검증 스킬 공개 저장소 개설
-- 웹 접근성을 고려한 콘텐츠 제작기법 2.2 온라인판 오픈
+  .nia-card p {
+    flex-grow: 1;
+    margin: 1rem 0 1.75rem;
+    font-size: 1rem;
+    line-height: 1.85;
+    word-break: keep-all;
+  }
 
-## 관련 사이트
+  .nia-card .nia-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    align-self: flex-start;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: 0.75rem 1.4rem;
+    margin: 0;
+    border-radius: 9px;
+    background: #2455a6;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
 
-- [한국지능정보사회진흥원](https://www.nia.or.kr/)
-- [무인정보단말기 접근성 지원 사이트](https://www.kioskui.or.kr/)
+  .nia-card .nia-button:hover {
+    background: #173e80;
+    text-decoration: underline;
+  }
+
+  :root[data-theme='dark'] .nia-card .nia-button {
+    background: #adc8ff;
+    color: #10254a;
+  }
+
+  :root[data-theme='dark'] .nia-card .nia-button:hover {
+    background: #d0e0ff;
+  }
+
+  .nia-archive a:focus-visible {
+    outline: 3px solid var(--sl-color-white);
+    outline-offset: 5px;
+  }
+
+  .nia-archive .nia-notice {
+    margin-top: 2.5rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--sl-color-gray-5);
+  }
+
+  .nia-notice h2 {
+    margin: 0 0 1rem !important;
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  .nia-notice ul {
+    margin: 0;
+    padding-left: 1.4rem;
+    line-height: 1.9;
+  }
+
+  .nia-archive .nia-related {
+    border-top: 1px solid var(--sl-color-gray-5);
+    padding-top: 1.5rem;
+    margin-top: 0;
+  }
+
+  .nia-related h2 {
+    margin: 0 0 1rem !important;
+    font-size: 1.3rem;
+  }
+
+  .nia-related ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nia-related li {
+    margin: 0;
+  }
+
+  @media (max-width: 760px) {
+    .nia-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .nia-grid .nia-card {
+      padding: 1.5rem;
+    }
+
+    .hero {
+      padding: 2rem 0 1.5rem !important;
+    }
+
+    .hero .tagline {
+      font-size: 1rem;
+    }
+
+    .nia-card h2 {
+      font-size: 1.35rem;
+    }
+
+    .nia-card .nia-button {
+      width: 100%;
+    }
+  }
+`}</style>
+
+<div class="nia-archive">
+
+  <div class="nia-grid">
+
+    <section class="nia-card">
+      <span class="nia-label">WEB ACCESSIBILITY</span>
+      <h2>웹 접근성 제작기법 2.2</h2>
+      <p>
+        한국형 웹 콘텐츠 접근성 지침(KWCAG 2.2)을 기반으로
+        웹 접근성 구현 방법과 적용 사례를 제공합니다.
+      </p>
+      <a class="nia-button" href="/techniques/">
+        제작기법 바로가기
+        <span aria-hidden="true">　→</span>
+      </a>
+    </section>
+
+    <section class="nia-card">
+      <span class="nia-label">AI ACCESSIBILITY</span>
+      <h2>AI 접근성 스킬</h2>
+      <p>
+        AI 코딩 도구를 활용하여 접근성을 준수하는 코드를
+        생성하고 검증할 수 있도록 지원하는 스킬을 개발합니다.
+      </p>
+      <a class="nia-button" href="https://github.com/nia-a11y/ai-skills">
+        AI 스킬 바로가기
+        <span aria-hidden="true">　→</span>
+      </a>
+    </section>
+
+  </div>
+
+  <section class="nia-notice">
+    <h2>공지사항</h2>
+    <ul>
+      <li>AI 접근성 개발·검증 스킬 공개 저장소 개설</li>
+      <li>웹 접근성을 고려한 콘텐츠 제작기법 2.2 온라인판 오픈</li>
+    </ul>
+  </section>
+
+  <section class="nia-related">
+    <h2>관련 사이트</h2>
+    <ul>
+      <li>
+        <a href="https://www.nia.or.kr/">
+          한국지능정보사회진흥원
+        </a>
+      </li>
+      <li>
+        <a href="https://www.kioskui.or.kr/">
+          무인정보단말기 접근성 지원 사이트
+        </a>
+      </li>
+    </ul>
+  </section>
+
+</div>
