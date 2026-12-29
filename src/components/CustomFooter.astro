@@ -4,6 +4,17 @@ import Footer from "@astrojs/starlight/components/Footer.astro";
 
 <Footer {...Astro.props} />
 
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <filter x="0%" y="0%" width="100%" height="100%" id="nia-cut" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.24 0 0 0 -0.22" result="paper" />
+      <feComposite in="SourceGraphic" in2="paper" operator="arithmetic" k2="1" k3="-1" />
+    </filter>
+    <filter x="0%" y="0%" width="100%" height="100%" id="nia-ink-white" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -1.24 0 0 0 1.22" />
+    </filter>
+  </defs>
+</svg>
 <div class="customFoots">
   <div class="nia-signature">
     <a href="https://nia.or.kr">
@@ -27,14 +38,18 @@ import Footer from "@astrojs/starlight/components/Footer.astro";
     display: block;
     width: 17rem;
     max-width: 100%;
-    background: white;
+    background: transparent;
     border-radius: 5px;
   }
   .nia-signature img {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: inherit;
+    clip-path: inset(5% 2%);
+    filter: url("#nia-cut");
+  }
+  :global([data-theme="dark"]) .nia-signature img {
+    filter: url("#nia-ink-white");
   }
   .nia-signature a:focus-visible {
     outline: 3px solid var(--sl-color-white);

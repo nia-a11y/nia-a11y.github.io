@@ -2,12 +2,19 @@
 title: NIA 디지털 접근성 아카이브
 description: 디지털 접근성 구현과 검증을 위한 기술자료를 제공합니다.
 template: splash
+head:
+  - tag: title
+    content: NIA 디지털 접근성 아카이브
 layout: ../../layouts/Homepage.astro
 hero:
   tagline: 디지털 접근성 구현과 검증을 위한 기술자료를 제공합니다.
 ---
 
 <style>{`
+  header :is(a, button, select):focus-visible, .skip-link:focus-visible {
+    outline: 3px solid var(--sl-color-white) !important;
+    outline-offset: 3px;
+  }
   .hero {
     display: flex !important;
     flex-direction: column;
@@ -22,9 +29,19 @@ hero:
     align-items: center;
   }
 
+  @font-face {
+    font-family: "NIA Gmarket Sans";
+    src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff") format("woff");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+  }
+
   .hero h1 {
+    font-family: "NIA Gmarket Sans", var(--sl-font, sans-serif) !important;
+    overflow-wrap: anywhere;
     font-size: clamp(1.8rem, 4vw, 2.8rem) !important;
-    font-weight: 800;
+    font-weight: 700 !important;
     letter-spacing: -0.035em;
     line-height: 1.4;
     text-align: center;
@@ -210,6 +227,10 @@ hero:
   }
 
   /* 상단 여백 축소 */
+  header :is(a, button, select):focus-visible, .skip-link:focus-visible {
+    outline: 3px solid var(--sl-color-white) !important;
+    outline-offset: 3px;
+  }
   .hero {
     padding: 2.5rem 1rem 2rem !important;
   }
@@ -253,6 +274,57 @@ hero:
   }
 
   .nia-related ul { align-items: center; }
+  /* 기존 배경과 서체를 유지한 반투명 카드 */
+  .nia-archive .nia-grid .nia-card {
+    background-color: rgba(255,255,255,.49);
+    border-color: rgba(120,128,165,.34);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+  }
+  :root[data-theme="dark"] .nia-archive .nia-grid .nia-card {
+    background-color: rgba(24,25,34,.69);
+    border-color: rgba(211,216,253,.3);
+  }
+  .nia-archive .nia-info {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:1.5rem; margin-top:2rem; 
+  }
+  .nia-archive .nia-info section {
+    min-width:0; padding:0; margin:0; border:none;
+    overflow-wrap:anywhere;
+  }
+  .nia-archive .nia-info h2 {
+    padding-bottom:.8rem;
+    margin:0!important;
+    border-bottom:1px solid var(--sl-color-gray-4);
+  }
+  .nia-archive .nia-info ul {display:block;list-style:none;margin:0;padding:0}
+  .nia-archive .nia-info li {
+    padding:.8rem 0; margin:0; line-height:1.65;
+    border-bottom:1px solid var(--sl-color-gray-5);
+  }
+  .nia-archive .nia-info a {color:#193b96;text-underline-offset:.2em}
+  .nia-archive .nia-info {color:#161827;background:rgba(255,255,255,.28)}
+  :root[data-theme="dark"] .nia-archive .nia-info {
+    color:#f7f8ff;background:rgba(8,8,13,.55);
+  }
+  :root[data-theme="dark"] .nia-archive .nia-info a {color:#cddcff}
+  .nia-archive .nia-info a::after { content:none }
+  .nia-archive {padding-bottom:0}
+  .customFoots {margin-top:4rem}
+  .customFoots .nia-signature {justify-content:space-between;overflow-wrap:anywhere}
+  .customFoots .nia-signature a {min-width:0}
+  @media (max-width:760px) {
+    .nia-archive .nia-info {grid-template-columns:minmax(0,1fr);gap:2rem}
+    .customFoots .nia-signature {flex-direction:column;align-items:center}
+    .customFoots {margin-top:2.5rem}
+  }
+  @media (prefers-reduced-transparency:reduce), (forced-colors:active), print {
+    :root[data-theme] .nia-archive .nia-grid .nia-card, :root[data-theme] .nia-archive .nia-info {
+      background:var(--sl-color-bg);backdrop-filter:none;-webkit-backdrop-filter:none;
+      border-color:currentColor;
+    }
+  }
 `}</style>
 
 <div class="nia-archive">
@@ -262,34 +334,23 @@ hero:
     <section class="nia-card">
       <span class="nia-label" lang="en">WEB ACCESSIBILITY</span>
       <h2>웹 접근성 제작기법 2.2</h2>
-      <p>
-        한국형 웹 콘텐츠 접근성 지침(KWCAG 2.2)을 기반으로
-        웹 접근성 구현 방법과 적용 사례를 제공합니다.
-      </p>
-      <a class="nia-button" href="/techniques/">
-        제작기법 바로가기
-        <span aria-hidden="true">　→</span>
-      </a>
+      <p>한국형 웹 콘텐츠 접근성 지침(KWCAG 2.2)을 기반으로 웹 접근성 구현 방법과 적용 사례를 제공합니다.</p>
+      <a class="nia-button" href="/techniques/">제작기법 바로가기 <span aria-hidden="true"> →</span></a>
     </section>
 
     <section class="nia-card">
       <span class="nia-label" lang="en">AI ACCESSIBILITY</span>
       <h2>AI 접근성 스킬</h2>
-      <p>
-        AI 코딩 도구를 활용하여 접근성을 준수하는 코드를
-        생성하고 검증할 수 있도록 지원하는 스킬을 개발합니다.
-      </p>
-      <a class="nia-button" href="https://github.com/nia-a11y/ai-skills">
-        AI 스킬 바로가기
-        <span aria-hidden="true">　→</span>
-      </a>
+      <p>AI 코딩 도구를 활용하여 접근성을 준수하는 코드를 생성하고 검증할 수 있도록 지원하는 스킬을 개발합니다.</p>
+      <a class="nia-button" href="https://github.com/nia-a11y/ai-skills">AI 스킬 바로가기 <span aria-hidden="true"> →</span></a>
     </section>
 
   </div>
 
+  <div class="nia-info">
   <section class="nia-notice">
     <h2>공지사항</h2>
-    <ul>
+    <ul role="list">
       <li>AI 접근성 개발·검증 스킬 공개 저장소 개설</li>
       <li>웹 접근성을 고려한 콘텐츠 제작기법 2.2 온라인판 오픈</li>
     </ul>
@@ -297,13 +358,12 @@ hero:
 
   <section class="nia-related">
     <h2>관련 사이트</h2>
-    <ul>
+    <ul role="list">
       <li>
-        <a href="https://www.kioskui.or.kr/">
-          무인정보단말기 UI 플랫폼
-        </a>
+        <a href="https://www.kioskui.or.kr/">무인정보단말기 UI 플랫폼 <span aria-hidden="true">↗</span></a>
       </li>
     </ul>
   </section>
 
+  </div>
 </div>
