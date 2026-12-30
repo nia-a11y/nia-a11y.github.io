@@ -1,0 +1,15 @@
+@import "./archive.css";
+.hero h1{font-size:clamp(1.55rem,4vw,2.4rem)!important;text-wrap:balance}
+.hero{padding-block:2.5rem 1rem!important}
+.sl-markdown-content{max-width:48rem;margin-inline:auto;line-height:1.85;overflow-wrap:anywhere;word-break:keep-all;padding-bottom:4rem}
+.sl-markdown-content h2{line-height:1.45;font-size:1.4rem;border-top:1px solid var(--sl-color-gray-5);padding-top:1.3rem;margin-top:2rem}
+.sl-markdown-content li+li{margin-top:.7rem}
+.sl-markdown-content a{text-underline-offset:.2em}
+.sl-markdown-content a[href$=".zip"]{display:inline-block;padding:.65rem 1rem;background:#2455a6;color:white;border-radius:.6rem}
+.sl-markdown-content a:focus-visible{outline:3px solid var(--sl-color-white);outline-offset:4px}
+.sl-markdown-content blockquote{color:var(--sl-color-white)}
+.sl-markdown-content pre{white-space:pre-wrap;overflow-wrap:anywhere}
+main :is(a,button,h2){scroll-margin-block:6rem}
+nav[aria-label="문서 의견 제출"]{display:none}
+.sl-markdown-content :is(li,p) code {white-space:normal;overflow-wrap:anywhere;word-break:normal}
+@media(max-width: 36rem){.hero h1 span{display:block}.hero h1{font-size:clamp(1.24rem,5.8vw,1.65rem)!important}}
