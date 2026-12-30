@@ -192,15 +192,15 @@ const baseDiscussionUrl = 'https://www.kioskui.or.kr/index.do?menu_id=00001110';
   :root[data-theme="dark"] { color-scheme: dark; }
   :root[data-theme] .customFoots,
   :root[data-theme] body:has(.hero .copy) .hero .copy,
-  :root[data-theme] .nia-archive .nia-grid .nia-card,
-  :root[data-theme] .nia-archive .nia-info {
+  :root[data-theme] body .nia-archive .nia-grid .nia-card,
+  :root[data-theme] body .nia-archive .nia-info {
     background: var(--sl-color-bg);
   }
   :root[data-theme] .customFoots { color: var(--sl-color-white); }
-  :root[data-theme] .nia-archive .nia-grid .nia-card {
+  :root[data-theme] body .nia-archive .nia-grid .nia-card {
     border-color: var(--sl-color-gray-5);
   }
-  :root[data-theme] .nia-archive .nia-info,
+  :root[data-theme] body .nia-archive .nia-info,
   .hero .copy { border-radius: 1rem; }
 
   /* On touch devices allow the browser to recolor real text, not a clipped image. */
@@ -212,7 +212,7 @@ const baseDiscussionUrl = 'https://www.kioskui.or.kr/index.do?menu_id=00001110';
   }
   :root[data-theme="dark"] .customFoots,
   :root[data-theme="dark"] body:has(.hero .copy) .hero .copy,
-  :root[data-theme="dark"] .nia-archive .nia-info {
+  :root[data-theme="dark"] body .nia-archive .nia-info {
     background: #07080d;
   }
   /* Preserve the logo's own white backing if a mobile browser darkens light pages. */
