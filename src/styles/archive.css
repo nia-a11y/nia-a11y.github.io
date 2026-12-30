@@ -1,0 +1,344 @@
+
+  header :is(a, button, select):focus-visible, .skip-link:focus-visible {
+    outline: 3px solid var(--sl-color-white) !important;
+    outline-offset: 3px;
+  }
+  .hero {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 3.5rem 1rem 2.5rem !important;
+  }
+
+  .hero .stack {
+    width: 100%;
+    max-width: 100%;
+    align-items: center;
+  }
+
+  @font-face {
+    font-family: "NIA Gmarket Sans";
+    src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff") format("woff");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+  }
+
+  .hero h1 {
+    font-family: "NIA Gmarket Sans", var(--sl-font, sans-serif) !important;
+    overflow-wrap: anywhere;
+    font-size: clamp(1.8rem, 4vw, 2.8rem) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.035em;
+    line-height: 1.4;
+    text-align: center;
+    word-break: keep-all;
+  }
+
+  .hero .stack .copy {
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero .copy .tagline {
+    width: 100%;
+    margin-inline: auto;
+    max-width: none;
+    font-size: 1.15rem;
+    text-align: center;
+    word-break: keep-all;
+    line-height: 1.8;
+  }
+
+  .nia-archive {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1rem 3rem;
+    box-sizing: border-box;
+  }
+
+  .nia-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .nia-grid .nia-card {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 2.25rem;
+    background: var(--sl-color-bg);
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+  }
+
+  .nia-card .nia-label {
+    display: block;
+    margin: 0 0 1rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--sl-color-text-accent);
+  }
+
+  .nia-card h2 {
+    margin: 0 !important;
+    font-size: 1.55rem;
+    font-weight: 750;
+    line-height: 1.5;
+    letter-spacing: -0.025em;
+    word-break: keep-all;
+  }
+
+  .nia-card p {
+    flex-grow: 1;
+    margin: 1rem 0 1.75rem;
+    font-size: 1rem;
+    line-height: 1.85;
+    word-break: keep-all;
+  }
+
+  .nia-card .nia-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    align-self: flex-end;
+    max-width: 100%;
+    text-align: center;
+    min-height: 48px;
+    box-sizing: border-box;
+    padding: 0.75rem 1.4rem;
+    margin: 0;
+    border-radius: 9px;
+    background: #2455a6;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .nia-card .nia-button:hover {
+    background: #173e80;
+    text-decoration: underline;
+  }
+
+  :root[data-theme='dark'] .nia-card .nia-button {
+    background: #adc8ff;
+    color: #10254a;
+  }
+
+  :root[data-theme='dark'] .nia-card .nia-button:hover {
+    background: #d0e0ff;
+  }
+
+  .nia-archive a:focus-visible {
+    outline: 3px solid var(--sl-color-white);
+    outline-offset: 5px;
+  }
+
+  .nia-archive .nia-notice {
+    margin-top: 2.5rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--sl-color-gray-5);
+  }
+
+  .nia-notice h2 {
+    margin: 0 0 1rem !important;
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  .nia-notice ul {
+    margin: 0;
+    padding-left: 1.4rem;
+    line-height: 1.9;
+  }
+
+  .nia-archive .nia-related {
+    border-top: 1px solid var(--sl-color-gray-5);
+    padding-top: 1.5rem;
+    margin-top: 0;
+  }
+
+  .nia-related h2 {
+    margin: 0 0 1rem !important;
+    font-size: 1.3rem;
+  }
+
+  .nia-related ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nia-related li {
+    margin: 0;
+  }
+  /* 카드 내부 여백 최적화 */
+  .nia-card p:empty {
+    display: none;
+  }
+
+  .nia-card > p {
+    margin: 1rem 0 1.5rem !important;
+    line-height: 1.8;
+  }
+
+  /* 버튼 내부 불필요한 여백 제거 */
+  .nia-card .nia-button p {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.5;
+    flex-grow: 0;
+  }
+
+  .nia-card .nia-button {
+    min-height: 48px;
+    padding: 0.75rem 1.4rem;
+    line-height: 1.5;
+  }
+
+  /* 카드 높이 및 간격 조정 */
+  .nia-grid .nia-card {
+    padding: 2rem;
+  }
+
+  .nia-card .nia-label {
+    margin-bottom: 0.7rem;
+  }
+
+  /* 상단 여백 축소 */
+  header :is(a, button, select):focus-visible, .skip-link:focus-visible {
+    outline: 3px solid var(--sl-color-white) !important;
+    outline-offset: 3px;
+  }
+  .hero {
+    padding: 2.5rem 1rem 2rem !important;
+  }
+
+  /* 공지사항 간격 조정 */
+  .nia-archive .nia-notice {
+    margin-top: 2rem;
+  }
+  @media (max-width: 760px) {
+    .nia-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .nia-grid .nia-card {
+      padding: 1.5rem;
+    }
+
+    .hero {
+      padding: 2rem 0 1.5rem !important;
+    }
+
+    .hero .stack .copy {
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero .copy .tagline {
+    width: 100%;
+    margin-inline: auto;
+      font-size: 1rem;
+    }
+
+    .nia-card h2 {
+      font-size: 1.35rem;
+    }
+
+    .nia-card .nia-button {
+      width: min(100%, 10.4375rem);
+      padding-inline: 0.875rem;
+      word-break: keep-all;
+    }
+  }
+
+  .nia-related ul { align-items: center; }
+  /* 기존 배경과 서체를 유지한 반투명 카드 */
+  .nia-archive .nia-grid .nia-card {
+    background-color: rgba(255,255,255,.49);
+    border-color: rgba(120,128,165,.34);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+  }
+  :root[data-theme="dark"] .nia-archive .nia-grid .nia-card {
+    background-color: rgba(24,25,34,.69);
+    border-color: rgba(211,216,253,.3);
+  }
+  .nia-archive .nia-info {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:1.5rem; margin-top:2rem; 
+  }
+  .nia-archive .nia-info section {
+    min-width:0; padding:0; margin:0; border:none;
+    overflow-wrap:anywhere;
+  }
+  .nia-archive .nia-info h2 {
+    padding-bottom:.8rem;
+    margin:0!important;
+    border-bottom:1px solid var(--sl-color-gray-4);
+  }
+  .nia-archive .nia-info ul {display:block;list-style:none;margin:0;padding:0}
+  .nia-archive .nia-info li {
+    padding:.8rem 0; margin:0; line-height:1.65;
+    border-bottom:1px solid var(--sl-color-gray-5);
+  }
+  .nia-archive .nia-info a {color:#193b96;text-underline-offset:.2em}
+  .nia-archive .nia-info {color:#161827;background:rgba(255,255,255,.28)}
+  :root[data-theme="dark"] .nia-archive .nia-info {
+    color:#f7f8ff;background:rgba(8,8,13,.55);
+  }
+  :root[data-theme="dark"] .nia-archive .nia-info a {color:#cddcff}
+  .nia-archive .nia-info a::after { content:none }
+  .nia-archive {padding-bottom:0}
+  .customFoots {margin-top:4rem}
+  .customFoots .nia-signature {justify-content:space-between;overflow-wrap:anywhere}
+  .customFoots .nia-signature a {min-width:0}
+  @media (max-width:760px) {
+    .nia-archive .nia-info {grid-template-columns:minmax(0,1fr);gap:2rem}
+    .customFoots .nia-signature {flex-direction:column;align-items:center}
+    .customFoots {margin-top:2.5rem}
+  }
+  @media (prefers-reduced-transparency:reduce), (forced-colors:active), print {
+    :root[data-theme] .nia-archive .nia-grid .nia-card, :root[data-theme] .nia-archive .nia-info {
+      background:var(--sl-color-bg);backdrop-filter:none;-webkit-backdrop-filter:none;
+      border-color:currentColor;
+    }
+  }
+
+
+.nia-card .flag{align-self:flex-start;font-size:.86rem;font-weight:600;display:inline-block;color:#28469b;background:#eaf0ff;padding:.28rem .65rem;border-radius:6px;margin:0 0 1rem}
+.nia-archive .nia-card .row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-top:1.5rem}
+.nia-card .row a:first-child{color:#193b96;text-underline-offset:.22em}
+.nia-archive .nia-card .row a{margin:0;min-height:44px;display:inline-flex;align-items:center}
+.nia-card .row a.nia-button{min-height:48px;width:11.5rem!important;padding-inline:.5rem!important;overflow-wrap:anywhere}
+.nia-archive .nia-card .env{margin:0;color:#454e67;font-size:.96rem}
+.nia-card .env b{margin-right:.6rem}
+.nia-archive .nia-info .note{margin:0;line-height:1.8;word-break:keep-all}
+.hero h1,.nia-card h2,.nia-info li{word-break:keep-all}
+@media(max-width:760px){.nia-card .row{flex-direction:column;align-items:stretch!important;gap:.2rem!important}.nia-card .row a{justify-content:center;width:100%!important}.hero h1{font-size:clamp(1.34rem,6.1vw,2rem)!important}.hero .tagline{text-wrap:balance}}
+
+:root[data-theme=dark] .nia-card .row a:first-child{color:#cddcff}
+:root[data-theme=dark] .nia-archive .nia-card .env{color:#dddff0}
+:root[data-theme=dark] .nia-card .flag{background:#282f4e;color:#dee6ff}
+.nia-archive .nia-card,.nia-archive .row,.nia-archive a{min-width:0;overflow-wrap:anywhere}
+.nia-archive a{scroll-margin-block:6rem 2rem}
+.nia-archive .row a:first-child{text-decoration:underline}
+.nia-archive .row .nia-button span{margin-inline-start:.4em}
+@media(max-width:760px){.nia-archive .row a.nia-button{width:100%!important}}
+/* 도구 의견은 본문에 있는 해당 저장소의 이슈 링크로 접수합니다. */
+body:has(.nia-archive .flag) nav[aria-label="문서 의견 제출"] { display: none; }
+.nia-archive .env { word-break: keep-all; }
+@media (max-width: 480px) {
+  .nia-archive .env b { display:block; margin-bottom:.25rem; }
+}
