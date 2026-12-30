@@ -159,3 +159,66 @@ const baseDiscussionUrl = 'https://www.kioskui.or.kr/index.do?menu_id=00001110';
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
   }
 </style>
+
+<script is:inline>
+  (() => {
+    // Let the visible label and platform-specific shortcut name the search button.
+    const search = document.querySelector('site-search button[data-open-modal]');
+    const label = search?.querySelector(':scope > span[aria-hidden="true"]');
+    if (search && label && label.textContent?.trim() === search.getAttribute('aria-label')) {
+      label.classList.remove('sl-hidden', 'md:sl-block');
+      label.classList.add('nia-search-label');
+      label.removeAttribute('aria-hidden');
+      search.removeAttribute('aria-label');
+    }
+  })();
+</script>
+
+<style is:global>
+  /* Keep the search name available when Starlight shows only the icon. */
+  @media (max-width: 49.999rem) {
+    site-search .nia-search-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  /* Isolate text from the decorative page background. */
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  :root[data-theme] .customFoots,
+  :root[data-theme] body:has(.hero .copy) .hero .copy,
+  :root[data-theme] .nia-archive .nia-grid .nia-card,
+  :root[data-theme] .nia-archive .nia-info {
+    background: var(--sl-color-bg);
+  }
+  :root[data-theme] .customFoots { color: var(--sl-color-white); }
+  :root[data-theme] .nia-archive .nia-grid .nia-card {
+    border-color: var(--sl-color-gray-5);
+  }
+  :root[data-theme] .nia-archive .nia-info,
+  .hero .copy { border-radius: 1rem; }
+
+  /* On touch devices allow the browser to recolor real text, not a clipped image. */
+  @media (max-width: 760px), (pointer: coarse), (forced-colors: active) {
+    :root[data-theme] body:has(.nia-card > .nia-label) .hero h1#_top {
+      background: none;
+      color: var(--sl-color-text-accent);
+    }
+  }
+  :root[data-theme="dark"] .customFoots,
+  :root[data-theme="dark"] body:has(.hero .copy) .hero .copy,
+  :root[data-theme="dark"] .nia-archive .nia-info {
+    background: #07080d;
+  }
+  /* Preserve the logo's own white backing if a mobile browser darkens light pages. */
+  @media (max-width: 760px), (pointer: coarse) {
+    :root[data-theme="light"] .customFoots .nia-signature img {
+      filter: none;
+    }
+  }
+</style>
