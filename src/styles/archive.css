@@ -342,3 +342,26 @@ body:has(.nia-archive .flag) nav[aria-label="문서 의견 제출"] { display: n
 @media (max-width: 480px) {
   .nia-archive .env b { display:block; margin-bottom:.25rem; }
 }
+
+/* 아카이브 홈 제목과 바로가기 */
+@supports (background-clip: text) {
+  @media screen and (forced-colors: none) {
+    body:has(.nia-card > .nia-label) .hero h1 {
+      background-color: #233e99;
+      background-image: linear-gradient(95deg, #131e3c, #233e99 53%, #57409b);
+      background-clip: text;
+      color: transparent;
+    }
+    :root[data-theme="dark"] body:has(.nia-card > .nia-label) .hero h1 {
+      background-color: #c7d9ff;
+      background-image: linear-gradient(95deg, #e5eeff, #b8ceff 53%, #dfcaff);
+    }
+  }
+}
+@media (max-width: 760px) {
+  .nia-card:has(> .nia-label) > .nia-button {
+    width: min(100%, 12rem);
+    padding-inline: .5rem;
+    gap: .4rem;
+  }
+}
